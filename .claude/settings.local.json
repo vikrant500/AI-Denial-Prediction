@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(conda run *)",
+      "PowerShell(New-Item *)",
+      "PowerShell(conda env *)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(Stop-Process *)",
+      "PowerShell(npm *)",
+      "PowerShell(Remove-Item *)",
+      "PowerShell(try { $api = Invoke-WebRequest -Uri \"http://127.0.0.1:8000/health\" -TimeoutSec 3 -UseBasicParsing; Write-Host \"API: $\\($api.StatusCode\\) $\\($api.Content\\)\" } catch { Write-Host \"API DOWN: $\\($_.Exception.Message\\)\" }; try { $web = Invoke-WebRequest -Uri \"http://127.0.0.1:5173/\" -TimeoutSec 5 -UseBasicParsing; Write-Host \"WEB: $\\($web.StatusCode\\) \\($\\($web.Content.Length\\) bytes\\)\" } catch { Write-Host \"WEB DOWN: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(try { $web = Invoke-WebRequest -Uri \"http://localhost:5173/\" -TimeoutSec 5 -UseBasicParsing; Write-Host \"WEB: $\\($web.StatusCode\\) \\($\\($web.Content.Length\\) bytes\\)\"; $web.Content.Substring\\(0, [Math]::Min\\(400, $web.Content.Length\\)\\) } catch { Write-Host \"WEB DOWN: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(try { $proxied = Invoke-WebRequest -Uri \"http://localhost:5173/api/dashboard/metrics\" -TimeoutSec 10 -UseBasicParsing; Write-Host \"PROXY: $\\($proxied.StatusCode\\) \\($\\($proxied.Content.Length\\) bytes\\)\"; \\($proxied.Content | ConvertFrom-Json\\) | Select-Object total_claims, predicted_denial_rate, actual_denial_rate } catch { Write-Host \"PROXY FAIL: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(try { $main = Invoke-WebRequest -Uri \"http://localhost:5173/src/main.tsx\" -TimeoutSec 5 -UseBasicParsing; Write-Host \"main.tsx: $\\($main.StatusCode\\) \\($\\($main.Content.Length\\) bytes\\)\" } catch { Write-Host \"main.tsx FAIL: $\\($_.Exception.Message\\)\" }; try { $app = Invoke-WebRequest -Uri \"http://localhost:5173/src/App.tsx\" -TimeoutSec 5 -UseBasicParsing; Write-Host \"App.tsx: $\\($app.StatusCode\\) \\($\\($app.Content.Length\\) bytes\\)\" } catch { Write-Host \"App.tsx FAIL: $\\($_.Exception.Message\\)\" }; try { $css = Invoke-WebRequest -Uri \"http://localhost:5173/src/index.css\" -TimeoutSec 5 -UseBasicParsing; Write-Host \"index.css: $\\($css.StatusCode\\) \\($\\($css.Content.Length\\) bytes\\)\" } catch { Write-Host \"CSS FAIL: $\\($_.Exception.Message\\)\" })",
+      "Bash(conda run *)",
+      "PowerShell(pnpm exec *)",
+      "PowerShell(pnpm build *)"
+    ]
+  }
+}

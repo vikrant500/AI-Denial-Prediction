@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.99 0.004 270);
+  --foreground: oklch(0.21 0.02 270);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.02 270);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.02 270);
+
+  /* Brand: indigo → violet */
+  --primary: oklch(0.55 0.205 277);
+  --primary-foreground: oklch(0.99 0 0);
+  --brand: oklch(0.55 0.205 277);
+  --brand-2: oklch(0.56 0.22 300);
+
+  --secondary: oklch(0.97 0.006 270);
+  --secondary-foreground: oklch(0.3 0.02 270);
+  --muted: oklch(0.97 0.006 270);
+  --muted-foreground: oklch(0.55 0.02 270);
+  --accent: oklch(0.96 0.013 277);
+  --accent-foreground: oklch(0.4 0.1 277);
+
+  --destructive: oklch(0.58 0.23 27.3);
+  --success: oklch(0.62 0.17 150);
+  --warning: oklch(0.77 0.16 75);
+
+  --border: oklch(0.92 0.006 270);
+  --input: oklch(0.92 0.006 270);
+  --ring: oklch(0.55 0.205 277);
+
+  --chart-1: oklch(0.58 0.2 277);
+  --chart-2: oklch(0.6 0.22 300);
+  --chart-3: oklch(0.65 0.13 220);
+  --chart-4: oklch(0.8 0.16 80);
+  --chart-5: oklch(0.68 0.16 155);
+
+  --sidebar: oklch(0.985 0.006 277);
+  --sidebar-foreground: oklch(0.3 0.02 270);
+  --sidebar-border: oklch(0.92 0.006 270);
+}
+
+.dark {
+  --background: oklch(0.16 0.012 270);
+  --foreground: oklch(0.97 0.005 270);
+  --card: oklch(0.205 0.014 270);
+  --card-foreground: oklch(0.97 0.005 270);
+  --popover: oklch(0.205 0.014 270);
+  --popover-foreground: oklch(0.97 0.005 270);
+
+  --primary: oklch(0.64 0.19 277);
+  --primary-foreground: oklch(0.99 0.01 277);
+  --brand: oklch(0.64 0.19 277);
+  --brand-2: oklch(0.68 0.2 300);
+
+  --secondary: oklch(0.27 0.015 270);
+  --secondary-foreground: oklch(0.97 0.005 270);
+  --muted: oklch(0.27 0.015 270);
+  --muted-foreground: oklch(0.7 0.02 270);
+  --accent: oklch(0.3 0.03 277);
+  --accent-foreground: oklch(0.92 0.03 277);
+
+  --destructive: oklch(0.7 0.19 22.2);
+  --success: oklch(0.72 0.17 150);
+  --warning: oklch(0.82 0.16 80);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.64 0.19 277);
+
+  --chart-1: oklch(0.66 0.19 277);
+  --chart-2: oklch(0.68 0.2 300);
+  --chart-3: oklch(0.7 0.13 220);
+  --chart-4: oklch(0.82 0.16 80);
+  --chart-5: oklch(0.74 0.16 155);
+
+  --sidebar: oklch(0.185 0.014 270);
+  --sidebar-foreground: oklch(0.9 0.01 270);
+  --sidebar-border: oklch(1 0 0 / 8%);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  /* Themed scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklch, var(--color-muted-foreground) 35%, transparent);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklch, var(--color-muted-foreground) 55%, transparent);
+    background-clip: content-box;
+  }
+}
+
+@layer utilities {
+  /* Indigo → violet gradient text for headings/brand */
+  .text-gradient {
+    background-image: linear-gradient(110deg, var(--color-brand), var(--color-brand-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-brand-gradient {
+    background-image: linear-gradient(135deg, var(--color-brand), var(--color-brand-2));
+  }
+
+  /* Frosted-glass surface for sticky chrome */
+  .glass {
+    background-color: color-mix(in oklch, var(--color-background) 72%, transparent);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+  }
+
+  /* Subtle dotted texture behind the app shell */
+  .bg-dotted {
+    background-image: radial-gradient(
+      color-mix(in oklch, var(--color-muted-foreground) 22%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  /* Card hover lift */
+  .card-hover {
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklch, var(--color-primary) 35%, var(--color-border));
+    box-shadow: 0 10px 30px -12px color-mix(in oklch, var(--color-primary) 35%, transparent);
+  }
+
+  /* Gentle page enter */
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-page {
+    animation: page-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
